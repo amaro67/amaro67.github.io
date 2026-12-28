@@ -208,6 +208,8 @@ export const work = [
   {
     id: 'study',
     ask: ['agents', 'Ask about sorting documents'],
+    shot: 'The Today page of the study dashboard on a November day: a study plan, three classes with rooms, and three things to hand in',
+    shotHeight: 1415,
     title: 'A semester that sorts itself',
     client: 'My own master’s at USI, Lugano',
     text: [

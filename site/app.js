@@ -563,43 +563,44 @@ for (const box of $$('[data-demo=email]')) {
 /* ---------- demo: change a post by reply ---------- */
 for (const box of $$('[data-demo=post]')) {
   const asked = new Set();
-  const caption = $('.caption', box);
-  const out = $('.post-out', box);
+  const chat = $('.chat', box);
+  const say = (text, mine) => chat.append(Object.assign(document.createElement('li'), { textContent: text, className: mine ? 'mine' : '' }));
   const buttons = $$('[data-reply]', box);
   const ok = $('[data-reply=ok]', box);
   const gate = $('[data-approval]', box);
   const on = () => gate.getAttribute('aria-checked') === 'true';
-  const waiting = () => (on() ? 'The preview is on Telegram and waits for approval.' : 'The preview is on Telegram. The post goes out at 18:00, with or without a reply.');
+  const waiting = () => (on() ? 'It waits for your approval.' : 'It goes out at 18:00, with or without a reply.');
+  const text = () => {
+    const rain = !asked.has('rain');
+    return asked.has('short')
+      ? `${rain ? 'Rain below, snow above.' : 'Snow on the mountain.'} Two free nights this week.`
+      : `${rain ? 'Rain in the valley this morning, snow on the mountain.' : 'Fresh snow on the mountain this morning.'} Two nights are still free this week, so bring boots and a good book.`;
+  };
+  const preview = () => { say(`“${text()}”`); say(waiting()); };
+  const first = () => { chat.replaceChildren(); preview(); };
   gate.addEventListener('click', () => {
     gate.setAttribute('aria-checked', !on());
     gate.textContent = on() ? 'Approval on' : 'Approval off';
     ok.textContent = on() ? 'Approve' : 'Say nothing';
-    out.textContent = waiting();
+    say(on() ? 'Approval is on. Nothing goes out until you approve it.' : 'Approval is off. Posts go out on schedule.');
   });
-  const write = () => {
-    const rain = !asked.has('rain');
-    caption.textContent = asked.has('short')
-      ? `${rain ? 'Rain below, snow above.' : 'Snow on the mountain.'} Two free nights this week.`
-      : `${rain ? 'Rain in the valley this morning, snow on the mountain.' : 'Fresh snow on the mountain this morning.'} Two nights are still free this week, so bring boots and a good book.`;
-  };
   for (const b of buttons) b.addEventListener('click', () => {
     if (b.dataset.reply !== 'ok') {
       asked.add(b.dataset.reply);
       b.disabled = true;
-      out.textContent = `Rewritten. ${waiting()}`;
+      say(b.dataset.reply === 'short' ? 'Shorter' : 'No rain', true);
+      preview();
     } else if (b.textContent === 'Start again') {
       asked.clear();
-      for (const x of buttons) x.disabled = false;
-      gate.disabled = false;
+      for (const x of [...buttons, gate]) x.hidden = x.disabled = false;
       b.textContent = on() ? 'Approve' : 'Say nothing';
-      out.textContent = waiting();
+      first();
     } else {
-      for (const x of buttons) x.disabled = x !== b;
-      gate.disabled = true;
+      for (const x of [...buttons, gate]) x.hidden = x !== b;
       b.textContent = 'Start again';
-      out.textContent = on() ? 'Approved. It goes out at 18:00.' : 'Published at 18:00.';
+      if (on()) say('Approve', true);
+      say(on() ? 'Approved. Published at 18:00.' : 'No reply, so I published it at 18:00.');
     }
-    write();
   });
 }
 
@@ -736,7 +737,7 @@ if (!still) {
     img.after(canvas);
     for (const w of [16, 32, 64, 128]) {
       canvas.width = w;
-      canvas.height = Math.round(w * 0.625);
+      canvas.height = Math.round((w * img.naturalHeight) / img.naturalWidth);
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       await new Promise((r) => { setTimeout(r, 170); });
     }

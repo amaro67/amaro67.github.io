@@ -90,7 +90,6 @@ const { updated } = c;
 const mail = `mailto:${p.email}?subject=${encodeURIComponent('Project enquiry')}`;
 const wa = `https://wa.me/${p.whatsapp}`;
 
-const pixels = (rows) => `<svg class="post-pic" viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${rows.flatMap((row, y) => [...row].map((k, x) => (k === '.' ? '' : `<rect class="${k}" x="${x}" y="${y}" width="1" height="1"/>`))).join('')}</svg>`;
 const demos = {
   prodready: `
     <div class="demo" data-demo="gates" role="group" aria-label="Demo: a request goes through every step">
@@ -110,12 +109,17 @@ const demos = {
     </div>`,
   instagram: `
     <div class="demo" data-demo="post" role="group" aria-label="Demo: change a planned Instagram post with a reply">
-      <h4>Planned for 18:00</h4>
-      <div class="post">${pixels(['........oo..', '........oo..', '...x........', '..xwx....x..', '.xxxxx..xwx.', 'xxxxxxxxxxxx'])}<p class="caption" aria-live="polite">Rain in the valley this morning, snow on the mountain. Two nights are still free this week, so bring boots and a good book.</p></div>
-      <div class="demo-actions js"><button type="button" role="switch" aria-checked="true" aria-label="Approval" data-approval>Approval on</button></div>
-      <div class="demo-actions js"><button type="button" data-reply="short">Reply “shorter”</button><button type="button" data-reply="rain">Reply “don’t mention the rain”</button><button type="button" class="go" data-reply="ok">Approve</button></div>
-      <p class="post-out" aria-live="polite">The preview is on Telegram and waits for approval.</p>
-      <p class="demo-note">Simplified demo with an example post.</p>
+      <h4>The profile, and the chat that runs it</h4>
+      <div class="post">
+        <img class="ig" src="/assets/instagram-marsal.webp" width="780" height="1531" loading="lazy" alt="The Instagram profile marsal.bjelasnica with six posts: ski guides and pictures of the apartment">
+        <div class="tg">
+          <p class="tg-top">Telegram, before the 18:00 post</p>
+          <ol class="chat" aria-live="polite"><li>“Rain in the valley this morning, snow on the mountain. Two nights are still free this week, so bring boots and a good book.”</li><li>It waits for your approval.</li></ol>
+          <div class="demo-actions js"><button type="button" data-reply="short">Reply “shorter”</button><button type="button" data-reply="rain">Reply “no rain”</button><button type="button" class="go" data-reply="ok">Approve</button></div>
+          <div class="demo-actions js"><button type="button" role="switch" aria-checked="true" aria-label="Approval" data-approval>Approval on</button></div>
+        </div>
+      </div>
+      <p class="demo-note">The profile is real. The chat is a simplified demo with an example text.</p>
     </div>`,
   study: `
     <div class="demo" data-demo="study" role="group" aria-label="Demo: what happens when something new appears on the course platform">
@@ -137,7 +141,7 @@ const demos = {
 };
 const link = (w) => (w.link ? `<a class="more" href="${w.link}" target="_blank" rel="noopener">${esc(w.linkLabel)}</a>` : '');
 const next = (w) => `<div class="actions"><a class="btn line" href="mailto:${p.email}?subject=${encodeURIComponent(w.ask[1])}" data-service="${w.ask[0]}">${esc(w.ask[1])}</a>${link(w)}</div>`;
-const shot = (w) => `<div class="shot"><img src="/assets/shot-${w.id}.webp" width="1120" height="700" loading="lazy" alt="${esc(w.shot)}"></div>`;
+const shot = (w) => `<div class="shot"><img src="/assets/shot-${w.id}.webp" width="1120" height="${w.shotHeight ?? 700}" loading="lazy" alt="${esc(w.shot)}"></div>`;
 const details = (w) => `<p class="role">${esc(w.role)}</p>${w.hard ? `<h4>The hard part</h4><p>${esc(w.hard)}</p>` : ''}${w.stack ? `<p class="stack">Built with ${esc(w.stack)}.</p>` : ''}`;
 const caseHtml = (w, i) => (w.wide ? `<article id="work-${w.id}" class="case wide" data-demo="segment">
     <h3><span class="million">Almost a million</span> ${esc(w.title)}</h3>
