@@ -1,27 +1,15 @@
-# CvPortfolio
+# amaro67.github.io
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.1.2.
+Static site for Amar Omerović. No dependencies.
 
-## Development server
+- `site/content.mjs`: all text, services, work and contact details
+- `site/style.css`, `site/app.js`: design and interaction
+- `site/portrait.json`: the 96 × 96 pixel portrait
+- `site/match.js`: matches a described need to a service, tested in `test/`
+- `site/order.js`: reads the order email in the live example, tested with `test/orders.json`
+- `site/cv.css`: design of the CV, which is also built from `content.mjs`
+- `build.mjs`: writes the page, `llms.txt`, `profile.json` and the sitemap to `dist/cv-portfolio/browser`
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+`npm run cv:pdf` refreshes the CV file in `site/assets` while the site is being served; run it after changing the CV.
 
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
-
-## Build
-
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
-
-## Running unit tests
-
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
-
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+`npm start` builds and serves the site at http://localhost:4400. A push to `main` publishes it.
