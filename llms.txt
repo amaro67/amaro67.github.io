@@ -22,7 +22,7 @@ A useful first message says what the company does, what is slow or missing today
 ### AI agents for repeat work
 An agent reads, writes, translates or checks, inside the tools you already use. It flags anything unclear, and a person approves before anything goes out.
 Good fit when: Your team repeats the same task every day
-Experience: My agent work so far is in online retail and software delivery, not order entry. The principle is the same: agents prepare and people approve. That’s why we start with one task and compare the results.
+Experience: My agents work in online retail, software delivery, social posts and study material so far, not order entry. The principle is the same: agents prepare and people approve. That’s why we start with one task and compare the results.
 
 ### Online stores and content systems
 One store for several countries and languages, where your marketing team changes pages and texts itself. I can improve the one you have or build a new one.
@@ -46,6 +46,12 @@ Client: Tom Tailor, with the team at Innovate
 A store in eight languages needs every page and text eight times. AI agents help prepare them, and the marketing team decides what goes live. I work on that store, and on the platform that keeps customer data and emails in one place.
 Role: I’m one of the developers, and I work on everything from the database to the page a customer sees.
 
+### Emails that keep the brand’s font, in light and dark mode
+Client: Customer platform, with the team at Innovate
+The platform has its own email builder. A marketing team puts an email together from blocks, uses the brand’s own font and sees it before it goes out. No developer is needed.
+Role: I work on the builder with the team at Innovate.
+The hard part: Many email apps ignore custom fonts, and some change the colours in dark mode. So a line can go out as a picture in the brand’s font, a similar font is ready as a fallback, and logos and icons carry their own background.
+
 ### Agents that can’t skip a step
 Client: prodready, a free product by Innovate
 Live: [https://prodready.si](https://prodready.si)
@@ -60,6 +66,21 @@ The apartment is listed on both Airbnb and Booking.com. Its own website reads bo
 Role: I designed, built and run this one myself.
 The hard part: The calendars can be a few minutes behind. So the site sends an enquiry instead of promising a booking, and the host confirms each stay.
 Built with: Astro, TypeScript, Cloudflare Workers
+
+### An apartment that runs its own Instagram
+Client: Maršal Penthouse, Bjelašnica
+Live: [https://www.instagram.com/marsal.bjelasnica/](https://www.instagram.com/marsal.bjelasnica/)
+An agent checks the weather and the free nights, writes the post, draws the picture and publishes it. I see each post on Telegram first and can change it with a plain reply, such as “shorter”. Approval can be switched on or off. On, nothing goes out until I approve it. Off, posts go out on schedule. I also look after the apartment’s Google Business profile: details, photos, reviews and posts.
+Role: I designed, built and run this one myself.
+The hard part: A model likes to invent a nice fact. So this one can only pick from checked facts with a source and real guest reviews, and a second check looks at every picture.
+Built with: TypeScript, Cloudflare Workers, Claude, the Instagram and Telegram APIs
+
+### A semester that sorts itself
+Client: My own master’s at USI, Lugano
+New slides, assignments and grades come in from the university’s course platform by themselves. Agents turn them into study scripts, practice questions and a weekly review. At 7 every morning, Telegram tells me what needs doing today.
+Role: I designed and built it, and I use it for my own studies.
+The hard part: A wrong deadline is worse than none. So every deadline and definition keeps its source, down to the page and the quote, and I confirm the deadlines an agent found in a text.
+Built with: Python, GitHub Actions, Cloudflare, Claude, the Telegram API
 
 ## How a project runs
 1. You show me the task. I talk with the person who does it today. Bring a few real examples, including the awkward ones.
