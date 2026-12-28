@@ -550,6 +550,73 @@ for (const box of $$('[data-demo=gates]')) {
   show();
 }
 
+/* ---------- demo: one email in four inboxes ---------- */
+for (const box of $$('[data-demo=email]')) {
+  const view = $('.mail-view', box);
+  for (const b of $$('[data-view]', box)) b.addEventListener('click', () => {
+    b.setAttribute('aria-pressed', view.classList.toggle(b.dataset.view));
+    const dark = view.classList.contains('dark') ? 'Dark' : 'Light';
+    $('.view-out', box).textContent = view.classList.contains('brand') ? `${dark} inbox, brand font.` : `${dark} inbox that blocks custom fonts. The headline goes out as a picture, the rest uses a similar font.`;
+  });
+}
+
+/* ---------- demo: change a post by reply ---------- */
+for (const box of $$('[data-demo=post]')) {
+  const asked = new Set();
+  const caption = $('.caption', box);
+  const out = $('.post-out', box);
+  const buttons = $$('[data-reply]', box);
+  const ok = $('[data-reply=ok]', box);
+  const gate = $('[data-approval]', box);
+  const on = () => gate.getAttribute('aria-checked') === 'true';
+  const waiting = () => (on() ? 'The preview is on Telegram and waits for approval.' : 'The preview is on Telegram. The post goes out at 18:00, with or without a reply.');
+  gate.addEventListener('click', () => {
+    gate.setAttribute('aria-checked', !on());
+    gate.textContent = on() ? 'Approval on' : 'Approval off';
+    ok.textContent = on() ? 'Approve' : 'Say nothing';
+    out.textContent = waiting();
+  });
+  const write = () => {
+    const rain = !asked.has('rain');
+    caption.textContent = asked.has('short')
+      ? `${rain ? 'Rain below, snow above.' : 'Snow on the mountain.'} Two free nights this week.`
+      : `${rain ? 'Rain in the valley this morning, snow on the mountain.' : 'Fresh snow on the mountain this morning.'} Two nights are still free this week, so bring boots and a good book.`;
+  };
+  for (const b of buttons) b.addEventListener('click', () => {
+    if (b.dataset.reply !== 'ok') {
+      asked.add(b.dataset.reply);
+      b.disabled = true;
+      out.textContent = `Rewritten. ${waiting()}`;
+    } else if (b.textContent === 'Start again') {
+      asked.clear();
+      for (const x of buttons) x.disabled = false;
+      gate.disabled = false;
+      b.textContent = on() ? 'Approve' : 'Say nothing';
+      out.textContent = waiting();
+    } else {
+      for (const x of buttons) x.disabled = x !== b;
+      gate.disabled = true;
+      b.textContent = 'Start again';
+      out.textContent = on() ? 'Approved. It goes out at 18:00.' : 'Published at 18:00.';
+    }
+    write();
+  });
+}
+
+/* ---------- demo: course material ---------- */
+for (const box of $$('[data-demo=study]')) {
+  const made = [
+    ['A study script for the lecture', 'Practice questions with answers', 'A short prep before the next class'],
+    ['The deadline, with the page and the quote', 'A question to me: is this date right?', 'A reminder on Telegram once I confirm'],
+    ['A mock exam from the course material', 'A revision plan up to the exam day', 'The questions I got wrong, again'],
+  ];
+  const tabs = $$('[data-new]', box);
+  for (const b of tabs) b.addEventListener('click', () => {
+    for (const x of tabs) x.setAttribute('aria-pressed', x === b);
+    $('.made', box).replaceChildren(...made[b.dataset.new].map((t) => Object.assign(document.createElement('li'), { textContent: t })));
+  });
+}
+
 /* ---------- demo: customer group ---------- */
 for (const box of $$('[data-demo=segment]')) {
   const canvas = $('canvas', box);

@@ -90,6 +90,7 @@ const { updated } = c;
 const mail = `mailto:${p.email}?subject=${encodeURIComponent('Project enquiry')}`;
 const wa = `https://wa.me/${p.whatsapp}`;
 
+const pixels = (rows) => `<svg class="post-pic" viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${rows.flatMap((row, y) => [...row].map((k, x) => (k === '.' ? '' : `<rect class="${k}" x="${x}" y="${y}" width="1" height="1"/>`))).join('')}</svg>`;
 const demos = {
   prodready: `
     <div class="demo" data-demo="gates" role="group" aria-label="Demo: a request goes through every step">
@@ -98,6 +99,30 @@ const demos = {
       <p class="gate-out" aria-live="polite">Three words. That’s all the agent gets.</p>
       <div class="demo-actions js"><button type="button" class="go" data-ok>Next step</button><button type="button" data-back>Skip this step</button></div>
       <p class="demo-note">Simplified demo. Try to skip a step.</p>
+    </div>`,
+  email: `
+    <div class="demo" data-demo="email" role="group" aria-label="Demo: the same email in light and dark mode, with and without the brand font">
+      <h4>One email, four inboxes</h4>
+      <div class="mail-view brand"><p class="mail-logo" aria-hidden="true"><i></i><i></i><i></i></p><p class="mail-head">Your winter coat is back in stock</p><p>It sold out in October. Your size is here again.</p><p class="mail-cta">See the coat</p></div>
+      <div class="demo-actions js"><button type="button" aria-pressed="false" data-view="dark">Dark mode</button><button type="button" aria-pressed="true" data-view="brand">Custom fonts allowed</button></div>
+      <p class="view-out" aria-live="polite">Light inbox, brand font.</p>
+      <p class="demo-note">A made-up email, not a client’s campaign.</p>
+    </div>`,
+  instagram: `
+    <div class="demo" data-demo="post" role="group" aria-label="Demo: change a planned Instagram post with a reply">
+      <h4>Planned for 18:00</h4>
+      <div class="post">${pixels(['........oo..', '........oo..', '...x........', '..xwx....x..', '.xxxxx..xwx.', 'xxxxxxxxxxxx'])}<p class="caption" aria-live="polite">Rain in the valley this morning, snow on the mountain. Two nights are still free this week, so bring boots and a good book.</p></div>
+      <div class="demo-actions js"><button type="button" role="switch" aria-checked="true" aria-label="Approval" data-approval>Approval on</button></div>
+      <div class="demo-actions js"><button type="button" data-reply="short">Reply “shorter”</button><button type="button" data-reply="rain">Reply “don’t mention the rain”</button><button type="button" class="go" data-reply="ok">Approve</button></div>
+      <p class="post-out" aria-live="polite">The preview is on Telegram and waits for approval.</p>
+      <p class="demo-note">Simplified demo with an example post.</p>
+    </div>`,
+  study: `
+    <div class="demo" data-demo="study" role="group" aria-label="Demo: what happens when something new appears on the course platform">
+      <h4>What’s new on the course platform?</h4>
+      <div class="demo-actions js"><button type="button" aria-pressed="true" data-new="0">New slides</button><button type="button" aria-pressed="false" data-new="1">A date in the text</button><button type="button" aria-pressed="false" data-new="2">Exam in three weeks</button></div>
+      <ol class="made" aria-live="polite"><li>A study script for the lecture</li><li>Practice questions with answers</li><li>A short prep before the next class</li></ol>
+      <p class="demo-note">Simplified demo.</p>
     </div>`,
   bookings: `
     <div class="demo" data-demo="calendar" role="group" aria-label="Demo: combine two booking calendars">
@@ -114,7 +139,7 @@ const link = (w) => (w.link ? `<a class="more" href="${w.link}" target="_blank" 
 const next = (w) => `<div class="actions"><a class="btn line" href="mailto:${p.email}?subject=${encodeURIComponent(w.ask[1])}" data-service="${w.ask[0]}">${esc(w.ask[1])}</a>${link(w)}</div>`;
 const shot = (w) => `<div class="shot"><img src="/assets/shot-${w.id}.webp" width="1120" height="700" loading="lazy" alt="${esc(w.shot)}"></div>`;
 const details = (w) => `<p class="role">${esc(w.role)}</p>${w.hard ? `<h4>The hard part</h4><p>${esc(w.hard)}</p>` : ''}${w.stack ? `<p class="stack">Built with ${esc(w.stack)}.</p>` : ''}`;
-const caseHtml = (w) => (w.wide ? `<article id="work-${w.id}" class="case wide" data-demo="segment">
+const caseHtml = (w, i) => (w.wide ? `<article id="work-${w.id}" class="case wide" data-demo="segment">
     <h3><span class="million">Almost a million</span> ${esc(w.title)}</h3>
     <p class="client">${esc(w.client)}</p>
     <div class="cols"><div>${w.text.map((x) => `<p>${esc(x)}</p>`).join('')}</div><div>${details(w)}${next(w)}</div></div>
@@ -122,10 +147,10 @@ const caseHtml = (w) => (w.wide ? `<article id="work-${w.id}" class="case wide" 
       <div class="demo-actions ticks js">${['Agreed to emails', 'Bought recently', 'Opened last email', 'Shops for women'].map((x, i) => `<button type="button" aria-pressed="false" data-rule="${i}">${x}</button>`).join('')}</div></div>
     <canvas class="people" width="1280" height="200" role="img" aria-label="Each square is one example customer. Customers who match the chosen rules are lit."></canvas>
     <p class="demo-note">A demo of the idea with generated data, not the client’s system. Pick rules to narrow the group.</p>
-  </article>` : `<article id="work-${w.id}" class="case ${w.id === 'bookings' ? 'flip' : ''}">
+  </article>` : `<article id="work-${w.id}" class="case${i % 2 ? '' : ' flip'}">
     <div class="case-text"><h3>${esc(w.title)}</h3><p class="client">${esc(w.client)}</p>
       ${w.text.map((x) => `<p>${esc(x)}</p>`).join('')}${details(w)}${next(w)}</div>
-    <div class="case-show">${shot(w)}${demos[w.id]}</div>
+    <div class="case-show">${w.shot ? shot(w) : ''}${demos[w.id]}</div>
   </article>`);
 
 // Section edges dissolve in the same square cells as the portrait.
@@ -239,7 +264,7 @@ const html = `<!doctype html>
     <div class="sheet-actions js"></div>
   </div>
   <div class="tries"><div class="try js" role="group" aria-label="Awkward emails to try"><span>Try another email:</span> ${awkward.filter((x) => x.show).map((x, i) => `<button type="button" data-try="${i}">${esc(x.name)}</button>`).join('')}</div>
-  <p class="demo-note">This is a demo, not a client project, and nothing is uploaded. My agent work so far is in online retail and software delivery. I test the rules with ${awkward.length} awkward emails, and each one is read correctly or becomes a question.</p></div>
+  <p class="demo-note">This is a demo, not a client project, and nothing is uploaded. My agents work in online retail, software delivery, social posts and study material so far. I test the rules with ${awkward.length} awkward emails, and each one is read correctly or becomes a question.</p></div>
 </section>
 
 <section id="work" class="work" aria-labelledby="work-title">

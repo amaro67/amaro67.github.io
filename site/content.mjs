@@ -39,8 +39,8 @@ export const services = [
     plan: ['An email, form or document arrives as it does today.', 'The agent reads it and prepares a draft entry for your system.', 'If something is unclear, it stops and asks your team.', 'A person approves before anything is saved or sent.'],
     bring: 'Ten examples, including the awkward ones, with names and prices hidden. And the person who does the task today.',
     answer: 'An agent could prepare this for your team',
-    related: 'My agent work so far is in online retail and software delivery, not order entry. The principle is the same: agents prepare and people approve. That’s why we start with one task and compare the results.',
-    strong: list('ai ki agent* automat* chatgpt gpt* claude llm chatbot* retype* types retyping rekey* re-key* keying typed warenwirtschaft* mcp rag typing entering eingeben manuell* lieferschein* copy copying paste manually manual erp sap pantheon datev invoice* pdf* faktur* fatture racun* rechnung* tippen abtippen erfass* ubertrag* bestellung* unosimo unosi prepisuj* prekucava* rucno narudzb* narudzben* ordini* inserire enter translate translation* translating prevod* prijevod* ubersetz* vjestack* umjetn* repetitive'),
+    related: 'My agents work in online retail, software delivery, social posts and study material so far, not order entry. The principle is the same: agents prepare and people approve. That’s why we start with one task and compare the results.',
+    strong: list('ai ki agent* automat* chatgpt gpt* claude llm chatbot* retype* types retyping rekey* re-key* keying typed warenwirtschaft* mcp rag typing entering eingeben manuell* lieferschein* copy copying paste manually manual erp sap pantheon datev invoice* pdf* faktur* fatture racun* rechnung* tippen abtippen erfass* ubertrag* bestellung* unosimo unosi prepisuj* prekucava* rucno narudzb* narudzben* ordini* inserire enter translate translation* translating instagram telegram social-media prevod* prijevod* ubersetz* vjestack* umjetn* repetitive'),
     hints: list('type every day daily morning weekly hand orders order documents document email emails excel jeden tag taglich svaki dan jutro mejl* mail* dokument* reports support assistant'),
   },
   {
@@ -73,7 +73,7 @@ export const services = [
     plan: ['We list every place that holds customer data.', 'Duplicates become one profile per person.', 'Your team builds groups and emails on top.', 'Consent and deletion work from the first day.'],
     bring: 'The names of the systems and one example export with made-up or hidden personal data.',
     strong: list('crm cdp salesforce hubspot kupc* segment* newsletter* campaign* mailchimp activecampaign sendgrid klaviyo loyalty gdpr dsgvo consent kampanj* kampagn* campagn* lojalnost* kundendaten* duplicate* customer-data'),
-    hints: list('customer customers data database email emails marketing audience dashboard analytics spreadsheets tabel* podaci podatke baza bazu klijent* kunden daten clienti dati'),
+    hints: list('template templates customer customers data database email emails marketing audience dashboard analytics spreadsheets tabel* podaci podatke baza bazu klijent* kunden daten clienti dati'),
   },
   {
     id: 'bookings',
@@ -150,6 +150,17 @@ export const work = [
     role: 'I’m one of the developers, and I work on everything from the database to the page a customer sees.',
   },
   {
+    id: 'email',
+    ask: ['customers', 'Ask about emails like this'],
+    title: 'Emails that keep the brand’s font, in light and dark mode',
+    client: 'Customer platform, with the team at Innovate',
+    text: [
+      'The platform has its own email builder. A marketing team puts an email together from blocks, uses the brand’s own font and sees it before it goes out. No developer is needed.',
+    ],
+    role: 'I work on the builder with the team at Innovate.',
+    hard: 'Many email apps ignore custom fonts, and some change the colours in dark mode. So a line can go out as a picture in the brand’s font, a similar font is ready as a fallback, and logos and icons carry their own background.',
+  },
+  {
     id: 'prodready',
     ask: ['agents', 'Ask about agents for my team'],
     shot: 'Home page of prodready.si, a world of blocks with a gate, a conveyor belt and a rocket',
@@ -177,6 +188,34 @@ export const work = [
     role: 'I designed, built and run this one myself.',
     hard: 'The calendars can be a few minutes behind. So the site sends an enquiry instead of promising a booking, and the host confirms each stay.',
     stack: 'Astro, TypeScript, Cloudflare Workers',
+  },
+  {
+    id: 'instagram',
+    ask: ['agents', 'Ask about posts like this'],
+    title: 'An apartment that runs its own Instagram',
+    client: 'Maršal Penthouse, Bjelašnica',
+    link: 'https://www.instagram.com/marsal.bjelasnica/',
+    linkLabel: 'See the profile',
+    text: [
+      'An agent checks the weather and the free nights, writes the post, draws the picture and publishes it. I see each post on Telegram first and can change it with a plain reply, such as “shorter”.',
+      'Approval can be switched on or off. On, nothing goes out until I approve it. Off, posts go out on schedule.',
+      'I also look after the apartment’s Google Business profile: details, photos, reviews and posts.',
+    ],
+    role: 'I designed, built and run this one myself.',
+    hard: 'A model likes to invent a nice fact. So this one can only pick from checked facts with a source and real guest reviews, and a second check looks at every picture.',
+    stack: 'TypeScript, Cloudflare Workers, Claude, the Instagram and Telegram APIs',
+  },
+  {
+    id: 'study',
+    ask: ['agents', 'Ask about sorting documents'],
+    title: 'A semester that sorts itself',
+    client: 'My own master’s at USI, Lugano',
+    text: [
+      'New slides, assignments and grades come in from the university’s course platform by themselves. Agents turn them into study scripts, practice questions and a weekly review. At 7 every morning, Telegram tells me what needs doing today.',
+    ],
+    role: 'I designed and built it, and I use it for my own studies.',
+    hard: 'A wrong deadline is worse than none. So every deadline and definition keeps its source, down to the page and the quote, and I confirm the deadlines an agent found in a text.',
+    stack: 'Python, GitHub Actions, Cloudflare, Claude, the Telegram API',
   },
 ];
 
@@ -223,19 +262,21 @@ export const cv = {
   jobs: [
     ['Full-Stack and AI Engineer', 'Innovate, Slovenia', '2024 to now', [
       'Work with the team on Tom Tailor’s online store in eight languages, where AI agents prepare content and people approve it.',
-      'One of the developers of a customer platform with almost a million profiles. I work on everything from the database to the email a customer opens.',
+      'One of the developers of a customer platform with almost a million profiles. I work on everything from the database to the email builder, with custom fonts and dark mode.',
       'Responsible for the implementation of prodready.si, a free delivery process for teams that build software with AI agents.',
       'Earlier: web features and integrations in .NET.',
     ]],
     ['Freelance Full-Stack Developer', 'Independent', '2021 to now', [
       'Build web apps, booking websites and AI tools for clients, alongside my studies and main job. Angular, React, .NET and Python.',
       'Built marsal.ba, which combines the Airbnb and Booking.com calendars of an apartment into one live view.',
+      'Built the agent that plans, writes and publishes the apartment’s Instagram posts, with changes by Telegram reply.',
     ]],
     ['Software Engineering Intern', 'Klika', '2023', ['Worked on .NET and SQL Server alongside senior developers as part of the university programme.']],
     ['WordPress Developer', 'The Simple, Sarajevo', '2022 to 2023', ['Customised themes and plugins for WooCommerce stores and worked on their loading speed.']],
   ],
   projects: [
     ['AI toolkit for frontend teams', 'Seven agents and thirty commands that take a Figma design to reviewed code. TypeScript, MCP.'],
+    ['Study automation', 'Pulls course material from the university platform. Agents write scripts, questions and a daily plan. Python, Claude.'],
     ['3D furniture configurator', 'Live 3D changes, price updates and Stripe payment. React, Three.js, Node.js, PostgreSQL.'],
     ['Ticket sales platform', 'Desktop app for organisers, mobile app for visitors, QR entry. .NET 8, Flutter, RabbitMQ, Stripe.'],
   ],
