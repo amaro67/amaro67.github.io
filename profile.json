@@ -1,0 +1,152 @@
+{
+  "updated": "2026-12-28",
+  "person": {
+    "name": "Amar Omerović",
+    "role": "Full-stack and AI engineer",
+    "location": "Lugano, Switzerland",
+    "email": "civoremorama@gmail.com",
+    "whatsapp": "https://wa.me/387603522757",
+    "whatsappLabel": "+387 60 352 2757",
+    "phone": "+41 67 255 46 51",
+    "linkedin": "https://www.linkedin.com/in/omerovicamar/",
+    "github": "https://github.com/amaro67",
+    "cv": "https://amaro67.github.io/amar-omerovic-cv.html",
+    "languages": [
+      "Bosnian (native)",
+      "English (fluent)",
+      "Italian (basic)"
+    ]
+  },
+  "services": [
+    {
+      "id": "agents",
+      "title": "AI agents for repeat work",
+      "description": "An agent reads, writes, translates or checks, inside the tools you already use. It flags anything unclear, and a person approves before anything goes out.",
+      "goodFitWhen": "Your team repeats the same task every day",
+      "experience": "My agent work so far is in online retail and software delivery, not order entry. The principle is the same: agents prepare and people approve. That’s why we start with one task and compare the results."
+    },
+    {
+      "id": "stores",
+      "title": "Online stores and content systems",
+      "description": "One store for several countries and languages, where your marketing team changes pages and texts itself. I can improve the one you have or build a new one.",
+      "goodFitWhen": "Your store slows you down in new markets"
+    },
+    {
+      "id": "customers",
+      "title": "Customer data and email",
+      "description": "One place for every customer, with groups your team can build and emails that go out at the right moment. Consent and deletion are part of it from the start.",
+      "goodFitWhen": "The same customer sits in three systems"
+    },
+    {
+      "id": "bookings",
+      "title": "Websites that bring enquiries",
+      "description": "Fast websites for smaller businesses, with live availability, bookings or enquiries that reach your phone.",
+      "goodFitWhen": "Visitors leave before they book or ask"
+    },
+    {
+      "id": "apps",
+      "title": "Apps and connections between systems",
+      "description": "Web and mobile apps for your own process, and the connections that move data between the systems you already pay for.",
+      "goodFitWhen": "Your tools don’t talk to each other"
+    }
+  ],
+  "work": [
+    {
+      "id": "retail",
+      "title": "Almost a million customers in one platform, and a store in eight languages",
+      "client": "Tom Tailor, with the team at Innovate",
+      "description": "A store in eight languages needs every page and text eight times. AI agents help prepare them, and the marketing team decides what goes live. I work on that store, and on the platform that keeps customer data and emails in one place.",
+      "role": "I’m one of the developers, and I work on everything from the database to the page a customer sees."
+    },
+    {
+      "id": "prodready",
+      "title": "Agents that can’t skip a step",
+      "client": "prodready, a free product by Innovate",
+      "link": "https://prodready.si",
+      "description": "AI often says a job is done when it isn’t. prodready makes agents that write software prove each step before they start the next one, and a person decides the release.",
+      "role": "I work on it with the team at Innovate, and I’m responsible for the implementation.",
+      "hardPart": "An agent agrees to a rule and then forgets it. So prodready doesn’t remind the agent. It refuses the next step until the last one is done."
+    },
+    {
+      "id": "bookings",
+      "title": "Two booking calendars, one honest answer",
+      "client": "Maršal Penthouse, Bjelašnica",
+      "link": "https://marsal.ba",
+      "description": "The apartment is listed on both Airbnb and Booking.com. Its own website reads both calendars and shows guests only the nights that are really free. They pick dates, and the enquiry opens in WhatsApp.",
+      "role": "I designed, built and run this one myself.",
+      "hardPart": "The calendars can be a few minutes behind. So the site sends an enquiry instead of promising a booking, and the host confirms each stay.",
+      "stack": [
+        "Astro",
+        "TypeScript",
+        "Cloudflare Workers"
+      ]
+    }
+  ],
+  "process": {
+    "steps": [
+      {
+        "title": "You show me the task",
+        "text": "I talk with the person who does it today. Bring a few real examples, including the awkward ones."
+      },
+      {
+        "title": "You get a written plan",
+        "text": "It says what I’ll build, what it costs, which data the software sees and where that data is stored."
+      },
+      {
+        "title": "We test it next to your current process",
+        "text": "We start with one task. Your team keeps working as usual and compares the results. Nothing switches until you say so."
+      },
+      {
+        "title": "You switch when it works",
+        "text": "Your team gets a short guide. The written plan names who fixes problems and how fast. When I’m away, my team covers for me."
+      }
+    ],
+    "availability": "You deal with me from the first call to the switch. Your contract and invoice come from Innovate, the EU company I work with, and its team is behind me. I also study at USI in Lugano, so your plan states my hours and a start date. If I can’t fit your project in, I’ll say so. We work in English or Bosnian."
+  },
+  "engagement": [
+    "project",
+    "employment"
+  ],
+  "contractingParty": "Innovate, a company in the EU (client projects)",
+  "remote": true,
+  "replyTime": "within 3 working days",
+  "workPermit": "Swiss B permit, can be adapted for the role",
+  "startDate": "Stated in the written plan",
+  "notTheRightPersonIf": [
+    "You need support around the clock.",
+    "You need someone on it full-time from tomorrow."
+  ],
+  "otherProjects": [
+    {
+      "title": "3D furniture configurator",
+      "description": "Customers change frame, doors and handles in 3D, see the price update and pay online."
+    },
+    {
+      "title": "Ticket sales platform",
+      "description": "A desktop app for organisers and a mobile app for visitors, with QR entry and card payments."
+    },
+    {
+      "title": "Restaurant reservations",
+      "description": "Guests book a table and leave reviews. Restaurants manage tables and bookings."
+    },
+    {
+      "title": "Email countdown timers",
+      "description": "A small service that draws live countdown images for marketing emails."
+    }
+  ],
+  "workingLanguages": [
+    "en",
+    "bs"
+  ],
+  "contact": {
+    "sendsAutomatically": false,
+    "note": "Send an email or a WhatsApp message. The matching tool on the page only drafts it."
+  },
+  "employment": {
+    "Now": "Full-stack and AI engineer at Innovate, since 2024",
+    "Strongest in": "TypeScript, React, Next.js, Node.js, .NET, Angular, PostgreSQL, Python, AI agents",
+    "Studies": "Master’s at USI Lugano, in progress. BSc in Computer Science, FIT Mostar",
+    "Languages": "Bosnian, English, basic Italian",
+    "Work permit": "Swiss B permit, can be adapted for the role"
+  }
+}
